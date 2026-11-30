@@ -39,19 +39,19 @@ const SERVICES = [
     title: "Corte especializado em cabelos com curvatura",
     tag: "curvatura", icon: "scissors",
     desc: "Corte que respeita o movimento natural do fio, com higienização e finalização completa. Definido no atendimento, após a avaliação da curvatura e uma conversa entre especialista e cliente.",
-    price: "180", duration: "1h10",
+    price: "190", priceFrom: true, duration: "1h10",
   },
   {
     title: "Corte + Tratamento Completo",
     tag: "tratamento", icon: "sparkle",
     desc: "Corte especializado em curvatura com cuidado extra: higienização, tratamento nutritivo, finalização e secagem. Ideal para sair com o cabelo cortado, tratado e finalizado de uma vez.",
-    price: "270", duration: "1h30",
+    price: "280", priceFrom: true, duration: "1h30",
   },
   {
     title: "Corte + Ritual Deva Curl",
     tag: "tratamento", icon: "drop",
     desc: "Ritual em quatro etapas: higienização (low/no poo), hidratação, corte e finalização. Indicado para cabelos porosos, ressecados ou descoloridos, que pedem mais nutrição.",
-    price: "290", duration: "1h40",
+    price: "300", duration: "1h40",
   },
   {
     title: "Ritual Arvensis",
@@ -69,25 +69,25 @@ const SERVICES = [
     title: "Corte Black Power",
     tag: "curvatura", icon: "afro",
     desc: "Valoriza o volume e o formato do cabelo crespo em sua forma mais autêntica e cheia de atitude. Inclui finalização. O valor varia conforme o tamanho e o volume do cabelo.",
-    price: "120", priceFrom: true, duration: "1h",
+    price: "130", priceFrom: true, duration: "1h",
   },
   {
     title: "Manutenção do Pixie",
     tag: "curvatura", icon: "scissors",
     desc: "Manutenção do corte curto (pixie) para manter o formato e o caimento sempre em dia.",
-    price: "120", duration: "50min",
+    price: "130", duration: "50min",
   },
   {
     title: "Corte + Nu dreads",
     tag: "curvatura", icon: "afro",
     desc: "Corte afro curto com finalização em nudreds, criando textura e um acabamento cheio de personalidade.",
-    price: "110", duration: "45min",
+    price: "120", duration: "45min",
   },
   {
     title: "Corte Masculino",
     tag: "masc", icon: "scissors",
     desc: "Corte masculino simples. Cabelo médio, com finalização ou risco tem valor adicional.",
-    price: "80", priceFrom: true, duration: "45min",
+    price: "85", priceFrom: true, duration: "45min",
   },
   {
     title: "Corte + Barba",
@@ -99,7 +99,7 @@ const SERVICES = [
     title: "Higienização e finalização",
     tag: "tratamento", icon: "drop",
     desc: "Lavagem e finalização completa, para realçar a definição e o brilho da sua curvatura.",
-    price: "120", duration: "40min",
+    price: "150", duration: "40min",
   },
 ];
 
