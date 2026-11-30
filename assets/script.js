@@ -54,10 +54,10 @@ const SERVICES = [
     price: "300", duration: "1h40",
   },
   {
-    title: "Ritual Arvensis",
+    title: "Hidratação",
     tag: "tratamento", icon: "drop",
     desc: "Tratamento de nutrição com a linha Arvensis, escolhida conforme a necessidade do cabelo. Devolve maciez, brilho e definição à curvatura.",
-    price: "160", duration: "1h",
+    price: "160", priceFrom: true, duration: "1h",
   },
   {
     title: "Corte Taperedcut",
@@ -68,8 +68,8 @@ const SERVICES = [
   {
     title: "Corte Black Power",
     tag: "curvatura", icon: "afro",
-    desc: "Valoriza o volume e o formato do cabelo crespo em sua forma mais autêntica e cheia de atitude. Inclui finalização. O valor varia conforme o tamanho e o volume do cabelo.",
-    price: "130", priceFrom: true, duration: "1h",
+    desc: "Valoriza o volume e o formato do cabelo crespo em sua forma mais autêntica e cheia de atitude. Inclui finalização.",
+    price: "130", duration: "1h",
   },
   {
     title: "Manutenção do Pixie",
