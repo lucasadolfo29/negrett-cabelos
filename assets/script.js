@@ -246,27 +246,39 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
 }
 
-/* ---------- Lightbox da galeria (clicar para ampliar) ---------- */
+/* ---------- Lightbox da galeria (ampliar + navegar) ---------- */
 (function () {
-  const imgs = document.querySelectorAll(".gallery__item img");
+  const imgs = Array.from(document.querySelectorAll(".gallery__item img"));
   if (!imgs.length) return;
   const box = document.createElement("div");
   box.className = "lightbox";
   box.setAttribute("role", "dialog");
   box.setAttribute("aria-modal", "true");
-  box.innerHTML = '<button class="lightbox__close" aria-label="Fechar">\u00d7</button><img alt="" />';
+  box.innerHTML =
+    '<button class="lightbox__close" aria-label="Fechar">\u00d7</button>' +
+    '<button class="lightbox__nav lightbox__prev" aria-label="Foto anterior">\u2039</button>' +
+    '<img alt="" />' +
+    '<button class="lightbox__nav lightbox__next" aria-label="Pr\u00f3xima foto">\u203a</button>';
   document.body.appendChild(box);
   const big = box.querySelector("img");
+  let i = 0;
+  const show = (n) => {
+    i = (n + imgs.length) % imgs.length;
+    const im = imgs[i];
+    big.src = im.currentSrc || im.src;
+    big.alt = im.alt || "";
+  };
   const close = () => box.classList.remove("open");
+  box.querySelector(".lightbox__prev").addEventListener("click", (e) => { e.stopPropagation(); show(i - 1); });
+  box.querySelector(".lightbox__next").addEventListener("click", (e) => { e.stopPropagation(); show(i + 1); });
   box.addEventListener("click", (e) => {
     if (e.target === box || e.target.classList.contains("lightbox__close")) close();
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
-  imgs.forEach((im) => {
-    im.addEventListener("click", () => {
-      big.src = im.currentSrc || im.src;
-      big.alt = im.alt || "";
-      box.classList.add("open");
-    });
+  document.addEventListener("keydown", (e) => {
+    if (!box.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(i - 1);
+    else if (e.key === "ArrowRight") show(i + 1);
   });
+  imgs.forEach((im, idx) => im.addEventListener("click", () => { show(idx); box.classList.add("open"); }));
 })();
