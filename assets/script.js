@@ -16,8 +16,8 @@ document.querySelectorAll("[data-booking]").forEach((el) => {
 // Quando as fotos estiverem prontas, troque para true e a seção
 // (e o link no menu) voltam a aparecer automaticamente.
 // ============================================================
-const MOSTRAR_ESPACO = false;     // seção "Conheça nosso espaço" (galeria)
-const MOSTRAR_FOTO_SOBRE = false; // foto do Douglas na seção "Sobre"
+const MOSTRAR_ESPACO = true;     // seção "Conheça nosso espaço" (galeria)
+const MOSTRAR_FOTO_SOBRE = true; // foto do Douglas na seção "Sobre"
 
 if (!MOSTRAR_ESPACO) {
   const espaco = document.getElementById("espaco");
