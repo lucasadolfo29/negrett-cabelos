@@ -245,3 +245,28 @@ if ("IntersectionObserver" in window) {
 } else {
   document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
 }
+
+/* ---------- Lightbox da galeria (clicar para ampliar) ---------- */
+(function () {
+  const imgs = document.querySelectorAll(".gallery__item img");
+  if (!imgs.length) return;
+  const box = document.createElement("div");
+  box.className = "lightbox";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.innerHTML = '<button class="lightbox__close" aria-label="Fechar">\u00d7</button><img alt="" />';
+  document.body.appendChild(box);
+  const big = box.querySelector("img");
+  const close = () => box.classList.remove("open");
+  box.addEventListener("click", (e) => {
+    if (e.target === box || e.target.classList.contains("lightbox__close")) close();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  imgs.forEach((im) => {
+    im.addEventListener("click", () => {
+      big.src = im.currentSrc || im.src;
+      big.alt = im.alt || "";
+      box.classList.add("open");
+    });
+  });
+})();

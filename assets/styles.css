@@ -155,10 +155,14 @@ h1, h2, h3 { line-height: 1.12; font-weight: 700; letter-spacing: -0.01em; }
   color: #fff;
 }
 .hero__inner {
-  display: grid; grid-template-columns: 1fr; align-items: center; gap: 40px;
+  display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 40px;
   padding: clamp(52px, 8vw, 96px) 0 clamp(60px, 8vw, 100px);
 }
-.hero__content { max-width: 820px; }
+.hero__photo {
+  margin: 0; width: min(420px, 82vw); aspect-ratio: 4/5; border-radius: var(--radius);
+  overflow: hidden; box-shadow: 0 30px 70px -30px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
 .hero__eyebrow { color: var(--terracota); }
 .hero h1 {
   font-size: clamp(2.3rem, 7vw, 4.1rem); margin: 18px 0 0; color: #fff;
@@ -510,3 +514,29 @@ h1, h2, h3 { line-height: 1.12; font-weight: 700; letter-spacing: -0.01em; }
 }
 .cursos-ok h3 { font-size: 1.5rem; color: var(--brown-dark); }
 .cursos-ok p { color: #5f5049; margin: 12px auto 22px; max-width: 46ch; }
+
+/* CTA band de cursos na home */
+.cursos-band { background: linear-gradient(130deg, var(--terracota), var(--terracota-dark)); color: #fff; }
+.cursos-band__inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+.cursos-band .eyebrow { color: #FDEFE6; }
+.cursos-band h2 { color: #fff; font-size: clamp(1.5rem, 3.5vw, 2rem); margin-top: 6px; }
+.cursos-band p { color: #FDEFE6; margin-top: 8px; max-width: 52ch; }
+.cursos-band__text { flex: 1 1 320px; }
+
+/* Foto ao lado do texto na página de cursos */
+.cursos-top { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(20px, 4vw, 40px); align-items: center; margin-bottom: 30px; }
+.cursos-top__photo { margin: 0; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/5; box-shadow: var(--shadow); }
+.cursos-top__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+
+/* Lightbox da galeria */
+.gallery__item { cursor: zoom-in; }
+.lightbox { position: fixed; inset: 0; background: rgba(26,18,16,.92); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 200; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+.lightbox.open { opacity: 1; pointer-events: auto; }
+.lightbox img { max-width: 100%; max-height: 92vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.lightbox__close { position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 1.5rem; cursor: pointer; line-height: 1; }
+.lightbox__close:hover { background: rgba(255,255,255,.26); }
+
+@media (max-width: 760px) {
+  .cursos-top { grid-template-columns: 1fr; }
+  .cursos-top__photo { max-width: 360px; margin-inline: auto; width: 100%; }
+}
